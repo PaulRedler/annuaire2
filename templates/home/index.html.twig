@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des joueurs{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1 class="mb-5 text-center fw-bold">Liste des joueurs</h1>
+
+    <div class="row g-4">
+        {% for player in players %}
+            <div class="col-md-4">
+                <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
+                    {% if player.photo %}
+                        <img src="{{ asset('uploads/' ~ player.photo) }}" class="card-img-top player-img" alt="{{ player.firstName }} {{ player.lastName }}">
+                    {% else %}
+                        <img src="{{ asset('photo.jpg') }}" class="card-img-top player-img" alt="No photo">
+                    {% endif %}
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">{{ player.firstName }} {{ player.lastName }}</h5>
+                        <p class="card-text mb-2">
+                            <span class="badge bg-primary me-1">Level: {{ player.level.Name ?? 'N/A' }}</span>
+                            <span class="badge bg-success">Catégorie: {{ player.categor.Name ?? 'N/A' }}</span>
+                        </p>
+                        <a href="{{ path('avis_joueur', {'id': player.id}) }}" class="btn btn-outline-primary btn-sm mt-2">Voir profil</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-center">Aucun joueur trouvé.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.card-img-top.player-img {
+    object-fit: cover;
+    height: 220px;
+    transition: transform 0.3s ease;
+}
+.card:hover .card-img-top.player-img {
+    transform: scale(1.05);
+}
+.card-body {
+    background-color: #f8f9fa;
+    transition: background-color 0.3s ease;
+}
+.card:hover .card-body {
+    background-color: #e9ecef;
+}
+h1 {
+    color: #343a40;
+}
+.badge {
+    font-size: 0.9rem;
+}
+</style>
+{% endblock %}

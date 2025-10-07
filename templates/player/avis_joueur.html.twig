@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil de {{ player.firstName }} {{ player.lastName }}{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            {% if player.photo %}
+                <img src="{{ asset('uploads/' ~ player.photo) }}" class="img-fluid rounded shadow" alt="{{ player.firstName }} {{ player.lastName }}">
+            {% else %}
+                <img src="{{ asset('photo.jpg') }}" class="img-fluid rounded shadow" alt="No photo">
+            {% endif %}
+        </div>
+        <div class="col-md-8">
+            <h1>{{ player.firstName }} {{ player.lastName }}</h1>
+            <p><strong>Level:</strong> {{ player.level.Name ?? 'N/A' }}</p>
+            <p><strong>Catégorie:</strong> {{ player.category.Name ?? 'N/A' }}</p>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <h2 class="mb-3">Avis</h2>
+{% if avis is not empty %}
+    <div class="list-group">
+        {% for a in avis %}
+            <div class="list-group-item list-group-item-action mb-2 shadow-sm rounded">
+                <h5>Note : {{ a.Rating }}/5</h5>
+                <p>{{ a.Message }}</p>
+                <small class="text-muted">Posté le {{ a.Date|date('d/m/Y H:i') }}</small>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Aucun avis pour ce joueur.</p>
+{% endif %}
+{% if app.user %}
+    <a href="{{ path('ajouter_avis', {'playerId': player.id}) }}" class="btn btn-success mb-3">
+        Ajouter un avis
+    </a>
+{% else %}
+    <p class="text-muted">Connectez-vous pour ajouter un avis.</p>
+{% endif %}
+
+</div>
+
+<style>
+.list-group-item {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.list-group-item:hover {
+    transform: translateY(-2px);
+    background-color: #f8f9fa;
+}
+</style>
+{% endblock %}
