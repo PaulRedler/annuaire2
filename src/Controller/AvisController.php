@@ -26,39 +26,43 @@ final class AvisController extends AbstractController
     #[Route('/new/{playerId}', name: 'app_avis_new', methods: ['GET', 'POST'])]
 public function new(Request $request, EntityManagerInterface $entityManager, int $playerId): Response
 {
+    // Vérifier si l'utilisateur est connecté
     $user = $this->getUser();
     if (!$user) {
         $this->addFlash('danger', 'Vous devez être connecté pour ajouter un avis.');
-        return $this->redirectToRoute('app_login'); // redirige vers login
+        return $this->redirectToRoute('app_login');
     }
 
-    // Récupérer le joueur
+    // Récupérer le joueur concerné
     $player = $entityManager->getRepository(Player::class)->find($playerId);
     if (!$player) {
         throw $this->createNotFoundException('Joueur introuvable.');
     }
 
-    $avi = new Avis();
-    $avi->setPlayer($player);
-    $avi->setUser($user);
-    $avi->setDate(new \DateTime()); // définir la date automatiquement
+    // Créer un nouvel avis et remplir automatiquement les infos
+    $avis = new Avis();
+    $avis->setPlayer($player);
+    $avis->setUser($user);
+    $avis->setDate(new \DateTime());
 
-    $form = $this->createForm(AvisType::class, $avi);
+    // Créer le formulaire (note + message uniquement)
+    $form = $this->createForm(AvisType::class, $avis);
     $form->handleRequest($request);
 
     if ($form->isSubmitted() && $form->isValid()) {
-        $entityManager->persist($avi);
+        $entityManager->persist($avis);
         $entityManager->flush();
 
+        $this->addFlash('success', 'Votre avis a été ajouté avec succès !');
         return $this->redirectToRoute('avis_joueur', ['id' => $playerId]);
     }
 
     return $this->render('avis/new.html.twig', [
-        'avi' => $avi,
         'form' => $form,
         'player' => $player,
     ]);
 }
+
 
 
     #[Route('/{id}', name: 'app_avis_show', methods: ['GET'])]

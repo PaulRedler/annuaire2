@@ -36,12 +36,13 @@
     <p>Aucun avis pour ce joueur.</p>
 {% endif %}
 {% if app.user %}
-    <a href="{{ path('ajouter_avis', {'playerId': player.id}) }}" class="btn btn-success mb-3">
+    <a href="{{ path('app_avis_new', {'playerId': player.id}) }}" class="btn btn-success mb-3">
         Ajouter un avis
     </a>
 {% else %}
     <p class="text-muted">Connectez-vous pour ajouter un avis.</p>
 {% endif %}
+
 
 </div>
 

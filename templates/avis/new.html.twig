@@ -1,11 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Avis{% endblock %}
+{% block title %}Ajouter un avis{% endblock %}
 
 {% block body %}
-    <h1>Create new Avis</h1>
+<div class="container mt-5">
+    <h1>Ajouter un avis pour {{ player.firstName }} {{ player.lastName }}</h1>
 
-    {{ include('avis/_form.html.twig') }}
+    {{ form_start(form) }}
+        {{ form_row(form.Rating) }}
+        {{ form_row(form.Message) }}
+        <button class="btn btn-success mt-3">Envoyer</button>
+    {{ form_end(form) }}
 
-    <a href="{{ path('app_avis_index') }}">back to list</a>
+    <a href="{{ path('avis_joueur', {'id': player.id}) }}" class="btn btn-secondary mt-3">Retour</a>
+</div>
 {% endblock %}

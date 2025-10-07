@@ -17,15 +17,7 @@ class AvisType extends AbstractType
         $builder
             ->add('Rating')
             ->add('Message')
-            ->add('Date')
-            ->add('User', EntityType::class, [
-                'class' => User::class,
-                'choice_label' => 'id',
-            ])
-            ->add('Player', EntityType::class, [
-                'class' => Player::class,
-                'choice_label' => 'id',
-            ])
+            
         ;
     }
 
